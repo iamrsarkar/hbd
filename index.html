@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alien Rescue Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Prologue Screen -->
+        <div id="prologue-screen" class="ui-screen">
+            <h1>Alien Rescue</h1>
+            <p>You are on a cute date with Ronu.</p>
+            <p>Suddenly, a UFO beams Ronu up! Pupu is left behind.</p>
+            <p>She must navigate the city to find Paputi (the dog) and reach the hidden rocket ship.</p>
+            <button id="start-button">Start Game</button>
+        </div>
+
+        <!-- Level 1 Transition -->
+        <div id="level1-transition" class="ui-screen hidden">
+            <p>Paputi barks at the sky... Ronu is being taken to Saturn!</p>
+            <p>Boarding the ship...</p>
+            <button id="to-level2-button">Launch Rocket</button>
+        </div>
+
+        <!-- Saturn Arrival Transition -->
+        <div id="saturn-arrival" class="ui-screen hidden">
+            <div id="saturn-bg"></div>
+            <div class="overlay-content">
+                <h2 class="dramatic-text">SATURN ORBIT REACHED.</h2>
+                <h2 class="dramatic-text">PREPARE FOR BATTLE.</h2>
+                <button id="to-level3-button">Engage</button>
+            </div>
+        </div>
+
+        <!-- Finale Screen -->
+        <div id="finale-screen" class="ui-screen hidden">
+            <h1>YOU SAVED ME!</h1>
+            <h1 class="birthday-text">HAPPY BIRTHDAY!</h1>
+            <div id="photo-placeholder">
+                <p>[Your Photo Here]</p>
+            </div>
+            <button id="restart-button">Play Again</button>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div id="level-info">Level: <span id="current-level-display">1</span></div>
+            <div id="score-info" class="hidden">Progress: <span id="score-display">0</span>/40</div>
+            <div id="boss-health-container" class="hidden">
+                Boss Health: <div id="boss-health-bar"><div id="boss-health-fill"></div></div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls (D-pad) -->
+        <div id="controls" class="hidden">
+            <div class="dpad">
+                <button id="up-btn">▲</button>
+                <div class="middle-row">
+                    <button id="left-btn">◀</button>
+                    <button id="right-btn">▶</button>
+                </div>
+                <button id="down-btn">▼</button>
+            </div>
+            <button id="action-btn">ACTION / SHOOT</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/level1-maze.js"></script>
+    <script src="scripts/level2-fly.js"></script>
+    <script src="scripts/level3-shoot.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

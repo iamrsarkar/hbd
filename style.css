@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #111;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background-color: #000;
+    border: 4px solid #444;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ui-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #00ff00;
+}
+
+p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    max-width: 600px;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    background-color: #444;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 15px 30px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 20px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #666;
+}
+
+#hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    z-index: 5;
+}
+
+#boss-health-container {
+    width: 200px;
+    text-align: right;
+}
+
+#boss-health-bar {
+    width: 200px;
+    height: 15px;
+    border: 2px solid #fff;
+    margin-top: 5px;
+}
+
+#boss-health-fill {
+    width: 100%;
+    height: 100%;
+    background-color: #ff0000;
+    transition: width 0.3s;
+}
+
+/* Saturn Transition */
+#saturn-arrival {
+    background-color: #000;
+}
+
+#saturn-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1614732414444-096e5f1122d5?auto=format&fit=crop&w=1000&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1);
+}
+
+.animate-saturn #saturn-bg {
+    animation: saturnFadeInScale 3s forwards ease-out;
+}
+
+@keyframes saturnFadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0.7;
+        transform: scale(1.5);
+    }
+}
+
+.overlay-content {
+    position: relative;
+    z-index: 11;
+}
+
+.dramatic-text {
+    font-size: 20px;
+    color: #ff0;
+    text-shadow: 2px 2px #f00;
+    margin: 10px 0;
+}
+
+/* Finale */
+.birthday-text {
+    color: #ff69b4;
+    animation: blink 0.5s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: 0.5; }
+}
+
+#photo-placeholder {
+    width: 200px;
+    height: 250px;
+    border: 4px dashed #ff69b4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #333;
+    margin: 20px 0;
+}
+
+/* Controls */
+#controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.middle-row {
+    display: flex;
+}
+
+#controls button {
+    pointer-events: auto;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    margin: 2px;
+    font-size: 20px;
+}
+
+#action-btn {
+    width: auto !important;
+    height: auto !important;
+    padding: 15px 20px !important;
+}
+
+@media (max-width: 850px) {
+    #game-container {
+        width: 100vw;
+        height: 75vw;
+        max-width: 800px;
+        max-height: 600px;
+    }
+}
